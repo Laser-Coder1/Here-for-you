@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You Look Good — A Space Just For You</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --warm: #F2E8DA;
+    --blush: #E8C5A8;
+    --terracotta: #C4705A;
+    --deep: #3D2B1F;
+    --gold: #C9A96E;
+    --sage: #8AA68A;
+    --text: #3D2B1F;
+    --muted: #8C7B6E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    padding: 24px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--terracotta);
+    letter-spacing: 0.02em;
+  }
+
+  .logo span { font-style: italic; }
+
+  /* PAGES */
+  .page {
+    display: none;
+    animation: fadeIn 0.6s ease;
+  }
+
+  .page.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── LANDING ── */
+  #landing {
+    min-height: calc(100vh - 80px);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 24px;
+    position: relative;
+  }
+
+  #landing.active { display: flex; }
+
+  .hero-circle {
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, var(--blush), var(--warm));
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 20px 60px rgba(196,112,90,0.18);
+    animation: float 5s ease-in-out infinite;
+    font-size: 72px;
+    line-height: 1;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    line-height: 1.15;
+    color: var(--deep);
+    margin-bottom: 20px;
+    max-width: 580px;
+  }
+
+  .hero-title em {
+    color: var(--terracotta);
+    font-style: italic;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 460px;
+    line-height: 1.7;
+    margin-bottom: 44px;
+  }
+
+  .btn-primary {
+    background: var(--terracotta);
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    box-shadow: 0 8px 24px rgba(196,112,90,0.3);
+    letter-spacing: 0.01em;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(196,112,90,0.4);
+    background: #b5614c;
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--terracotta);
+    border: 1.5px solid var(--blush);
+    padding: 14px 32px;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-left: 12px;
+  }
+
+  .btn-secondary:hover {
+    background: var(--warm);
+    border-color: var(--terracotta);
+  }
+
+  /* ── DAILY MIRROR ── */
+  #mirror {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  .section-eyebrow {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--deep);
+    margin-bottom: 8px;
+  }
+
+  .section-sub {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 36px;
+  }
+
+  /* Affirmation Card */
+  .affirmation-card {
+    background: linear-gradient(135deg, var(--warm) 0%, var(--blush) 100%);
+    border-radius: 24px;
+    padding: 44px 40px;
+    text-align: center;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 16px 48px rgba(196,112,90,0.12);
+  }
+
+  .affirmation-card::before {
+    content: '"';
+    position: absolute;
+    top: -10px;
+    left: 28px;
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    color: rgba(196,112,90,0.12);
+    line-height: 1;
+  }
+
+  .affirmation-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 3vw, 1.7rem);
+    color: var(--deep);
+    line-height: 1.5;
+    font-style: italic;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .affirmation-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .pill-btn {
+    padding: 10px 22px;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1.5px solid rgba(61,43,31,0.15);
+    background: white;
+    color: var(--deep);
+  }
+
+  .pill-btn:hover { background: var(--cream); transform: translateY(-1px); }
+  .pill-btn.filled { background: var(--terracotta); color: white; border-color: var(--terracotta); }
+  .pill-btn.filled:hover { background: #b5614c; }
+
+  /* Thought Reframe */
+  .reframe-box {
+    background: white;
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 20px;
+    border: 1.5px solid var(--warm);
+  }
+
+  .reframe-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--deep);
+    margin-bottom: 6px;
+  }
+
+  .reframe-box p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .thought-input {
+    width: 100%;
+    border: 1.5px solid var(--blush);
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: var(--cream);
+    resize: none;
+    transition: border-color 0.2s;
+    outline: none;
+    min-height: 90px;
+  }
+
+  .thought-input:focus { border-color: var(--terracotta); }
+  .thought-input::placeholder { color: var(--muted); }
+
+  .reframe-result {
+    margin-top: 16px;
+    padding: 18px 22px;
+    background: linear-gradient(135deg, #EEF4EE, #E8F0E8);
+    border-radius: 14px;
+    display: none;
+    border-left: 3px solid var(--sage);
+  }
+
+  .reframe-result.show { display: block; animation: fadeIn 0.4s ease; }
+
+  .reframe-result .label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--sage);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .reframe-result p {
+    color: var(--deep);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  /* Loading */
+  .loading-dots {
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .loading-dots span {
+    width: 6px; height: 6px;
+    background: var(--sage);
+    border-radius: 50%;
+    animation: dot 1.2s ease-in-out infinite;
+  }
+
+  .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes dot {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+    40% { transform: scale(1); opacity: 1; }
+  }
+
+  /* ── TOOLKIT ── */
+  #toolkit {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  @media (max-width: 520px) { .tools-grid { grid-template-columns: 1fr; } }
+
+  .tool-card {
+    background: white;
+    border-radius: 20px;
+    padding: 28px 24px;
+    border: 1.5px solid var(--warm);
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+
+  .tool-card:hover {
+    border-color: var(--blush);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(196,112,90,0.1);
+  }
+
+  .tool-icon { font-size: 2rem; margin-bottom: 12px; display: block; }
+
+  .tool-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--deep);
+    margin-bottom: 6px;
+  }
+
+  .tool-card p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* Tool detail */
+  .tool-detail {
+    background: white;
+    border-radius: 20px;
+    padding: 32px;
+    border: 1.5px solid var(--warm);
+    display: none;
+    animation: fadeIn 0.4s ease;
+    margin-bottom: 20px;
+  }
+
+  .tool-detail.show { display: block; }
+
+  .tool-detail h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--deep);
+    margin-bottom: 6px;
+  }
+
+  .tool-detail .sub {
+    color: var(--muted);
+    font-size: 0.88rem;
+    margin-bottom: 20px;
+  }
+
+  /* ── JOURNAL ── */
+  #journal {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  .journal-prompts {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .prompt-chip {
+    background: var(--warm);
+    border: none;
+    border-radius: 14px;
+    padding: 14px 20px;
+    text-align: left;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--deep);
+    cursor: pointer;
+    transition: all 0.2s;
+    line-height: 1.5;
+  }
+
+  .prompt-chip:hover {
+    background: var(--blush);
+    transform: translateX(4px);
+  }
+
+  .journal-area {
+    width: 100%;
+    min-height: 200px;
+    border: 1.5px solid var(--blush);
+    border-radius: 18px;
+    padding: 20px 22px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--deep);
+    background: var(--cream);
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s;
+    line-height: 1.8;
+  }
+
+  .journal-area:focus { border-color: var(--terracotta); }
+  .journal-area::placeholder { color: var(--muted); font-style: normal; font-size: 0.95rem; font-family: 'DM Sans'; }
+
+  .char-count {
+    text-align: right;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  .journal-save {
+    margin-top: 16px;
+    width: 100%;
+  }
+
+  .save-toast {
+    background: var(--sage);
+    color: white;
+    text-align: center;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    display: none;
+    margin-top: 12px;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .save-toast.show { display: block; }
+
+  /* ── NAV TABS ── */
+  .tab-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: white;
+    border-top: 1px solid var(--warm);
+    display: flex;
+    z-index: 100;
+    padding: 8px 0 16px;
+    box-shadow: 0 -4px 20px rgba(61,43,31,0.06);
+  }
+
+  .tab {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 4px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+
+  .tab.active { color: var(--terracotta); }
+
+  .tab-icon { font-size: 1.4rem; }
+
+  /* Back button */
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    margin-bottom: 28px;
+    padding: 0;
+    transition: color 0.2s;
+  }
+
+  .back-btn:hover { color: var(--terracotta); }
+
+  /* BREATHING EXERCISE */
+  .breath-ring {
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    border: 3px solid var(--blush);
+    margin: 32px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    color: var(--deep);
+    font-weight: 500;
+    text-align: center;
+    transition: all 4s ease-in-out;
+    background: radial-gradient(circle, var(--warm), var(--cream));
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .breath-ring.inhale {
+    transform: scale(1.5);
+    background: radial-gradient(circle, var(--blush), var(--warm));
+    border-color: var(--terracotta);
+  }
+
+  .breath-ring.hold {
+    transform: scale(1.5);
+    background: radial-gradient(circle, var(--blush), var(--warm));
+    border-color: var(--gold);
+  }
+
+  .breath-ring.exhale {
+    transform: scale(1);
+    background: radial-gradient(circle, var(--warm), var(--cream));
+    border-color: var(--blush);
+  }
+
+  /* REALITY CHECK tool */
+  .reality-q { margin-bottom: 20px; }
+
+  .reality-q label {
+    display: block;
+    font-weight: 500;
+    color: var(--deep);
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .scale-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .scale-btn {
+    padding: 8px 16px;
+    border: 1.5px solid var(--blush);
+    border-radius: 100px;
+    background: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--deep);
+  }
+
+  .scale-btn:hover, .scale-btn.selected {
+    background: var(--terracotta);
+    color: white;
+    border-color: var(--terracotta);
+  }
+
+  .reality-insight {
+    margin-top: 20px;
+    padding: 20px 22px;
+    background: linear-gradient(135deg, var(--warm), var(--blush));
+    border-radius: 16px;
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .reality-insight.show { display: block; }
+  .reality-insight p { color: var(--deep); font-size: 0.95rem; line-height: 1.65; }
+
+  /* MANTRAS */
+  .mantra-stack { display: flex; flex-direction: column; gap: 12px; }
+
+  .mantra-item {
+    padding: 16px 20px;
+    background: var(--warm);
+    border-radius: 14px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--deep);
+    font-style: italic;
+    line-height: 1.5;
+    border-left: 3px solid var(--terracotta);
+  }
+
+  /* ── REMINDER BANNER ── */
+  .reminder-banner {
+    background: linear-gradient(135deg, #3D2B1F 0%, #5C3D2A 100%);
+    border-radius: 20px;
+    padding: 22px 28px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    box-shadow: 0 8px 28px rgba(61,43,31,0.18);
+    animation: fadeIn 0.5s ease;
+  }
+
+  .reminder-banner .rb-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+  }
+
+  .reminder-banner .rb-body { flex: 1; }
+
+  .reminder-banner .rb-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .reminder-banner .rb-msg {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: white;
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  .reminder-banner .rb-streak {
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .reminder-banner .rb-streak-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    line-height: 1;
+    font-weight: 700;
+  }
+
+  .reminder-banner .rb-streak-label {
+    font-size: 0.68rem;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 2px;
+  }
+
+  /* ── REMINDERS SETTINGS ── */
+  .reminder-settings {
+    background: white;
+    border-radius: 20px;
+    padding: 28px 28px;
+    border: 1.5px solid var(--warm);
+    margin-bottom: 20px;
+  }
+
+  .reminder-settings h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--deep);
+    margin-bottom: 6px;
+  }
+
+  .reminder-settings p {
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .time-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .time-input {
+    border: 1.5px solid var(--blush);
+    border-radius: 12px;
+    padding: 11px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    color: var(--deep);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.2s;
+    cursor: pointer;
+  }
+
+  .time-input:focus { border-color: var(--terracotta); }
+
+  .notif-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+
+  .notif-status.granted { background: #EEF4EE; color: var(--sage); }
+  .notif-status.denied  { background: #FFF0EE; color: var(--terracotta); }
+  .notif-status.default { background: var(--warm); color: var(--muted); }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .toggle-label {
+    font-size: 0.92rem;
+    color: var(--deep);
+    font-weight: 500;
+  }
+
+  .toggle {
+    width: 46px; height: 26px;
+    border-radius: 100px;
+    background: var(--blush);
+    border: none;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.25s;
+    flex-shrink: 0;
+  }
+
+  .toggle::after {
+    content: '';
+    position: absolute;
+    left: 3px; top: 3px;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: white;
+    transition: transform 0.25s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+  }
+
+  .toggle.on { background: var(--terracotta); }
+  .toggle.on::after { transform: translateX(20px); }
+
+  .notif-confirm {
+    background: var(--sage);
+    color: white;
+    text-align: center;
+    padding: 11px;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    display: none;
+    animation: fadeIn 0.3s ease;
+    margin-top: 14px;
+  }
+
+  .notif-confirm.show { display: block; }
+
+  /* Progress dots */
+  .progress-dots {
+    display: flex;
+    gap: 8px;
+    margin: 20px 0 8px;
+    justify-content: center;
+  }
+
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--blush);
+    transition: all 0.3s;
+  }
+
+  .dot.active { background: var(--terracotta); transform: scale(1.3); }
+  .dot.done { background: var(--sage); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">you look <span>good</span></div>
+</nav>
+
+<!-- LANDING -->
+<div id="landing" class="page active">
+  <div class="hero-circle">🌸</div>
+  <h1 class="hero-title">You are more than what <em>you fear</em> others see</h1>
+  <p class="hero-sub">A gentle space to quiet the inner critic, reframe anxious thoughts, and remember how worthy you truly are — exactly as you are today.</p>
+  <div>
+    <button class="btn-primary" onclick="showPage('mirror'); setTab('mirror')">Start Your Day Right</button>
+    <button class="btn-secondary" onclick="showPage('toolkit'); setTab('toolkit')">Explore Tools</button>
+  </div>
+</div>
+
+<!-- DAILY MIRROR -->
+<div id="mirror" class="page">
+  <div style="padding-bottom: 80px;">
+    <div id="mirror-inner">
+      <div style="max-width:680px; margin:0 auto; padding:40px 24px 0;">
+        <div class="section-eyebrow">Daily Mirror ✦</div>
+        <h2 class="section-title" id="mirrorGreeting">Good morning, you.</h2>
+        <p class="section-sub">Let's start with something true.</p>
+
+        <!-- Daily reminder banner (shown after first visit) -->
+        <div class="reminder-banner" id="streakBanner" style="display:none;">
+          <div class="rb-icon">🌸</div>
+          <div class="rb-body">
+            <div class="rb-label">Daily reminder</div>
+            <div class="rb-msg" id="streakMsg">You came back. That matters.</div>
+          </div>
+          <div class="rb-streak">
+            <div class="rb-streak-num" id="streakNum">1</div>
+            <div class="rb-streak-label">day streak</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="max-width:680px; margin:0 auto; padding:0 24px;">
+        <!-- Affirmation Card -->
+        <div class="affirmation-card" id="affirmationCard">
+          <p class="affirmation-text" id="affirmationText">Loading your affirmation...</p>
+          <div class="affirmation-actions">
+            <button class="pill-btn filled" onclick="newAffirmation()">✨ New one</button>
+            <button class="pill-btn" onclick="saveAffirmation()">💛 Save this</button>
+          </div>
+        </div>
+
+        <!-- Thought Reframe -->
+        <div class="reframe-box">
+          <h3>What's your inner critic saying?</h3>
+          <p>Type the unkind thought you've had about your appearance today. Let's look at it together.</p>
+          <textarea class="thought-input" id="thoughtInput" placeholder="e.g. I look tired today and everyone will notice..." rows="3"></textarea>
+          <div style="margin-top:12px;">
+            <button class="btn-primary" style="font-size:0.9rem; padding:13px 28px;" onclick="reframeThought()">Reframe this thought</button>
+          </div>
+          <div class="reframe-result" id="reframeResult">
+            <div class="label">A kinder truth ✦</div>
+            <p id="reframeText"></p>
+          </div>
+        </div>
+
+        <!-- Saved affirmations -->
+        <div id="savedSection" style="display:none;">
+          <div class="section-eyebrow" style="margin-top:8px;">Your saved affirmations</div>
+          <div id="savedList" class="mantra-stack" style="margin-top:12px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOOLKIT -->
+<div id="toolkit" class="page">
+  <div id="toolkit-home" style="max-width:700px; margin:0 auto; padding:40px 24px 80px;">
+    <div class="section-eyebrow">Toolkit ✦</div>
+    <h2 class="section-title">When you need a moment</h2>
+    <p class="section-sub">Choose whatever feels right for where you are right now.</p>
+
+    <div class="tools-grid">
+      <div class="tool-card" onclick="openTool('breathe')">
+        <span class="tool-icon">🌬️</span>
+        <h3>Breathe</h3>
+        <p>A calming breathing exercise to quiet anxiety about how you look.</p>
+      </div>
+      <div class="tool-card" onclick="openTool('reality')">
+        <span class="tool-icon">🔍</span>
+        <h3>Reality Check</h3>
+        <p>Gently test whether what you fear is actually what's true.</p>
+      </div>
+      <div class="tool-card" onclick="openTool('mantras')">
+        <span class="tool-icon">✨</span>
+        <h3>Mantras</h3>
+        <p>Words to carry with you when you feel like you're being judged.</p>
+      </div>
+      <div class="tool-card" onclick="openTool('facts')">
+        <span class="tool-icon">🧠</span>
+        <h3>What Others See</h3>
+        <p>The science of how people actually perceive you (it's better than you think).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOOL: BREATHE -->
+  <div id="tool-breathe" class="tool-detail" style="max-width:560px; margin:0 auto; padding:40px 24px 80px;">
+    <button class="back-btn" onclick="closeTool()">← Back</button>
+    <div class="section-eyebrow">Tool ✦</div>
+    <h3>Box Breathing</h3>
+    <p class="sub">Inhale, hold, exhale, hold — 4 counts each. Tap the circle to begin.</p>
+    <div class="breath-ring" id="breathRing" onclick="startBreath()">Tap to<br>begin</div>
+    <p id="breathInstructions" style="text-align:center; color:var(--muted); font-size:0.9rem;">This simple technique signals your nervous system to relax.</p>
+  </div>
+
+  <!-- TOOL: REALITY CHECK -->
+  <div id="tool-reality" class="tool-detail" style="max-width:560px; margin:0 auto; padding:40px 24px 80px;">
+    <button class="back-btn" onclick="closeTool()">← Back</button>
+    <div class="section-eyebrow">Tool ✦</div>
+    <h3>Reality Check</h3>
+    <p class="sub">Answer honestly. This isn't a test — it's a mirror.</p>
+
+    <div class="reality-q">
+      <label>How often do YOU notice strangers' small appearance "flaws"?</label>
+      <div class="scale-btns">
+        <button class="scale-btn" onclick="selectScale(this, 'q1', 1)">Rarely</button>
+        <button class="scale-btn" onclick="selectScale(this, 'q1', 2)">Sometimes</button>
+        <button class="scale-btn" onclick="selectScale(this, 'q1', 3)">Often</button>
+      </div>
+    </div>
+
+    <div class="reality-q">
+      <label>When a friend looks tired or off, how long do you think about it?</label>
+      <div class="scale-btns">
+        <button class="scale-btn" onclick="selectScale(this, 'q2', 1)">Barely at all</button>
+        <button class="scale-btn" onclick="selectScale(this, 'q2', 2)">A few minutes</button>
+        <button class="scale-btn" onclick="selectScale(this, 'q2', 3)">A long time</button>
+      </div>
+    </div>
+
+    <div class="reality-q">
+      <label>If you saw someone self-conscious about their looks, how would you feel toward them?</label>
+      <div class="scale-btns">
+        <button class="scale-btn" onclick="selectScale(this, 'q3', 1)">Warm & kind</button>
+        <button class="scale-btn" onclick="selectScale(this, 'q3', 2)">Neutral</button>
+        <button class="scale-btn" onclick="selectScale(this, 'q3', 3)">Critical</button>
+      </div>
+    </div>
+
+    <button class="btn-primary" style="font-size:0.9rem; padding:13px 28px; margin-top:8px;" onclick="showRealityInsight()">See the pattern</button>
+
+    <div class="reality-insight" id="realityInsight">
+      <p id="realityInsightText"></p>
+    </div>
+  </div>
+
+  <!-- TOOL: MANTRAS -->
+  <div id="tool-mantras" class="tool-detail" style="max-width:560px; margin:0 auto; padding:40px 24px 80px;">
+    <button class="back-btn" onclick="closeTool()">← Back</button>
+    <div class="section-eyebrow">Tool ✦</div>
+    <h3>Words to carry</h3>
+    <p class="sub" style="margin-bottom:20px;">Read slowly. Let one land.</p>
+    <div class="mantra-stack">
+      <div class="mantra-item">"My face tells the story of a life being lived."</div>
+      <div class="mantra-item">"People are too busy worrying about themselves to scrutinize me."</div>
+      <div class="mantra-item">"My worth is not determined by symmetry, weight, or skin."</div>
+      <div class="mantra-item">"I can feel self-conscious and still show up fully."</div>
+      <div class="mantra-item">"The energy I bring matters far more than how I look."</div>
+      <div class="mantra-item">"I am allowed to take up space, as I am, right now."</div>
+      <div class="mantra-item">"Even on hard days, I am still someone worth knowing."</div>
+    </div>
+  </div>
+
+  <!-- TOOL: FACTS -->
+  <div id="tool-facts" class="tool-detail" style="max-width:560px; margin:0 auto; padding:40px 24px 80px;">
+    <button class="back-btn" onclick="closeTool()">← Back</button>
+    <div class="section-eyebrow">Tool ✦</div>
+    <h3>What others actually see</h3>
+    <p class="sub" style="margin-bottom:24px;">Research and human nature both agree — you're harder on yourself than anyone else is.</p>
+
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <div style="background:var(--warm); border-radius:16px; padding:22px 24px;">
+        <div style="font-size:1.6rem; margin-bottom:8px;">🪟</div>
+        <h4 style="font-family:'Playfair Display',serif; font-size:1rem; color:var(--deep); margin-bottom:6px;">The Spotlight Effect</h4>
+        <p style="font-size:0.88rem; color:var(--muted); line-height:1.65;">Psychologists have consistently found that we overestimate how much others notice our appearance, mistakes, and "flaws" — often by a factor of 2 or more. You are your own most attentive audience.</p>
+      </div>
+      <div style="background:var(--warm); border-radius:16px; padding:22px 24px;">
+        <div style="font-size:1.6rem; margin-bottom:8px;">💬</div>
+        <h4 style="font-family:'Playfair Display',serif; font-size:1rem; color:var(--deep); margin-bottom:6px;">Warmth beats beauty</h4>
+        <p style="font-size:0.88rem; color:var(--muted); line-height:1.65;">Studies on likability consistently show that warmth, humor, and genuine interest in others are far more memorable than any physical feature. People remember how you made them feel.</p>
+      </div>
+      <div style="background:var(--warm); border-radius:16px; padding:22px 24px;">
+        <div style="font-size:1.6rem; margin-bottom:8px;">⏱️</div>
+        <h4 style="font-family:'Playfair Display',serif; font-size:1rem; color:var(--deep); margin-bottom:6px;">They're thinking about themselves</h4>
+        <p style="font-size:0.88rem; color:var(--muted); line-height:1.65;">The person you're worried is judging your hair? They're probably anxious about their own. Most people's inner monologue is about themselves — not about you.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JOURNAL -->
+<div id="journal" class="page">
+  <div id="journal-inner" style="max-width:620px; margin:0 auto; padding:40px 24px 80px;">
+    <div class="section-eyebrow">Journal ✦</div>
+    <h2 class="section-title">Write it out</h2>
+    <p class="section-sub">Pick a prompt or start from scratch. No one will ever read this.</p>
+
+    <div class="journal-prompts">
+      <button class="prompt-chip" onclick="setPrompt(this)">What would I say to a friend who felt exactly how I feel right now?</button>
+      <button class="prompt-chip" onclick="setPrompt(this)">What is one thing my body did for me today that I'm not giving it credit for?</button>
+      <button class="prompt-chip" onclick="setPrompt(this)">Who in my life sees me and cares — and what do they actually see?</button>
+      <button class="prompt-chip" onclick="setPrompt(this)">What am I afraid people notice about me, and is that fear fair?</button>
+      <button class="prompt-chip" onclick="setPrompt(this)">What would it feel like to walk into a room not worrying about my looks?</button>
+    </div>
+
+    <textarea class="journal-area" id="journalArea" placeholder="Start writing here..." oninput="updateCharCount()"></textarea>
+    <div class="char-count"><span id="charCount">0</span> words</div>
+
+    <button class="btn-primary journal-save" onclick="saveJournal()">Save this entry</button>
+    <div class="save-toast" id="saveToast">✓ Saved. This was brave to write.</div>
+
+    <div id="savedEntries" style="margin-top:32px; display:none;">
+      <div class="section-eyebrow">Previous entries</div>
+      <div id="entriesList" style="margin-top:12px; display:flex; flex-direction:column; gap:12px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- REMINDERS -->
+<div id="reminders" class="page">
+  <div style="max-width:620px; margin:0 auto; padding:40px 24px 80px;">
+    <div class="section-eyebrow">Reminders ✦</div>
+    <h2 class="section-title">Show up for yourself</h2>
+    <p class="section-sub">Set a daily time and we'll send you a gentle nudge — a reminder that you matter, exactly as you are.</p>
+
+    <div class="reminder-settings">
+      <h3>Browser Notifications</h3>
+      <p>Enable notifications so we can reach you even when this tab is in the background. Works best when the page is pinned or bookmarked.</p>
+
+      <div class="toggle-row">
+        <span class="toggle-label">Daily reminders</span>
+        <button class="toggle" id="notifToggle" onclick="toggleNotifications()"></button>
+      </div>
+
+      <div id="notifTimeRow" class="time-row" style="display:none;">
+        <label style="font-size:0.88rem; color:var(--muted);">Remind me at</label>
+        <input type="time" class="time-input" id="reminderTime" value="09:00" onchange="saveReminderTime()">
+        <span class="notif-status default" id="notifStatus">⬤ Checking...</span>
+      </div>
+
+      <div id="notifPermDenied" style="display:none; padding:14px 16px; background:#FFF0EE; border-radius:12px; font-size:0.85rem; color:var(--terracotta); line-height:1.6;">
+        🔒 Notifications are blocked in your browser. To enable them, click the lock icon in your address bar and allow notifications for this page, then reload.
+      </div>
+
+      <div class="notif-confirm" id="notifConfirm"></div>
+    </div>
+
+    <!-- Streak card -->
+    <div class="reminder-settings">
+      <h3>Your streak</h3>
+      <p>Every day you open the app counts. Consistency is how you build a kinder relationship with yourself.</p>
+      <div style="display:flex; align-items:center; gap:24px; flex-wrap:wrap;">
+        <div style="text-align:center;">
+          <div style="font-family:'Playfair Display',serif; font-size:3rem; color:var(--terracotta); line-height:1;" id="bigStreakNum">0</div>
+          <div style="font-size:0.78rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; margin-top:4px;">day streak</div>
+        </div>
+        <div style="flex:1; min-width:160px;">
+          <div id="streakDots" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;"></div>
+          <div style="font-size:0.85rem; color:var(--muted); line-height:1.6;" id="streakEncouragement">Open the app each day to build your streak.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reminder messages preview -->
+    <div class="reminder-settings">
+      <h3>What you'll receive</h3>
+      <p style="margin-bottom:16px;">Each day brings a different message. Here's a sample:</p>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div style="background:var(--warm); border-radius:14px; padding:14px 18px;">
+          <div style="font-size:0.72rem; color:var(--gold); text-transform:uppercase; letter-spacing:0.1em; font-weight:600; margin-bottom:4px;">You Look Good 🌸</div>
+          <div style="font-size:0.9rem; color:var(--deep); line-height:1.5;">You matter today — not because of how you look, but because of who you are.</div>
+        </div>
+        <div style="background:var(--warm); border-radius:14px; padding:14px 18px;">
+          <div style="font-size:0.72rem; color:var(--gold); text-transform:uppercase; letter-spacing:0.1em; font-weight:600; margin-bottom:4px;">You Look Good 🌸</div>
+          <div style="font-size:0.9rem; color:var(--deep); line-height:1.5;">Your worth isn't determined by how you look today. Come take a breath with us.</div>
+        </div>
+        <div style="background:var(--warm); border-radius:14px; padding:14px 18px;">
+          <div style="font-size:0.72rem; color:var(--gold); text-transform:uppercase; letter-spacing:0.1em; font-weight:600; margin-bottom:4px;">You Look Good 🌸</div>
+          <div style="font-size:0.9rem; color:var(--deep); line-height:1.5;">The inner critic is loud today. You don't have to believe everything it says.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB BAR -->
+<div class="tab-bar">
+  <button class="tab active" id="tab-mirror" onclick="showPage('mirror'); setTab('mirror')">
+    <span class="tab-icon">🪞</span>Mirror
+  </button>
+  <button class="tab" id="tab-toolkit" onclick="showPage('toolkit'); setTab('toolkit')">
+    <span class="tab-icon">🧰</span>Toolkit
+  </button>
+  <button class="tab" id="tab-journal" onclick="showPage('journal'); setTab('journal')">
+    <span class="tab-icon">📖</span>Journal
+  </button>
+  <button class="tab" id="tab-reminders" onclick="showPage('reminders'); setTab('reminders'); updateStreakPage()">
+    <span class="tab-icon">🔔</span>Remind
+  </button>
+</div>
+
+<script>
+// ── DATA ──
+const affirmations = [
+  "You don't have to look perfect to deserve kindness — including from yourself.",
+  "Your face is not a problem to be solved. It's a face.",
+  "You are allowed to exist in public exactly as you are today.",
+  "The version of you that you fear others see is not who they actually see.",
+  "You have walked through hard days before. Your body carried you here.",
+  "You are not the harshest thing you have ever thought about yourself.",
+  "Beauty norms are invented. Your worth is not.",
+  "You deserve the same compassion you'd give anyone else struggling today.",
+  "Being seen is scary. Being here anyway is brave.",
+  "Your appearance is the least interesting thing about you.",
+  "There is room for you, as you are, without alteration.",
+];
+
+const reframes = [
+  { triggers: ['tired','dark circles','pale','bags'], response: "Looking tired means you're human — you've been living. Others see someone present, not a flaw count. Most people won't notice, and those who do will think \"they've been busy\" not \"they look bad.\"" },
+  { triggers: ['fat','weight','big','heavy','ugly','gross'], response: "Your body is carrying you through a hard moment right now. The standard you're holding yourself to is one designed to make you feel inadequate — it isn't a truth about your worth. People who love you see a person, not a size." },
+  { triggers: ['skin','acne','spots','pores','blemish'], response: "Skin is an organ that changes — it is not a report card. Virtually everyone has skin texture, marks, and variation. What you zoom in on in the mirror, others see from a normal distance as simply a face." },
+  { triggers: ['hair','bad hair'], response: "Your hair is a small fraction of what makes you you. On the days it doesn't cooperate, the people around you are largely focused on their own lives and worries." },
+  { triggers: ['nose','ears','jaw','forehead','chin'], response: "Faces come in every shape — none of them wrong. The feature you're fixating on is one of many, and it is far less prominent to others than it feels from inside your own head." },
+];
+
+const defaultReframe = "The thought you just had is your inner critic speaking — not reality. You are almost certainly far harder on yourself than anyone around you is. The fear that others are judging your appearance is usually a projection of how you're judging yourself. Try to offer yourself the gentleness you'd give a friend.";
+
+let savedAffirmations = JSON.parse(localStorage.getItem('ylg_affirmations') || '[]');
+let journalEntries = JSON.parse(localStorage.getItem('ylg_journal') || '[]');
+let currentAffirmation = '';
+let breathPhase = null;
+let breathTimeout = null;
+const realityAnswers = {};
+
+// ── NAV ──
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const page = document.getElementById(id);
+  page.classList.add('active');
+  if (id === 'toolkit') { closeTool(false); }
+  if (id === 'mirror') { loadAffirmation(); updateSavedSection(); }
+  if (id === 'journal') { updateSavedEntries(); }
+}
+
+function setTab(id) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id)?.classList.add('active');
+}
+
+// ── AFFIRMATIONS ──
+function loadAffirmation() {
+  const a = affirmations[Math.floor(Math.random() * affirmations.length)];
+  currentAffirmation = a;
+  document.getElementById('affirmationText').textContent = a;
+}
+
+function newAffirmation() {
+  const card = document.getElementById('affirmationCard');
+  card.style.opacity = '0';
+  card.style.transition = 'opacity 0.3s';
+  setTimeout(() => {
+    loadAffirmation();
+    card.style.opacity = '1';
+  }, 300);
+}
+
+function saveAffirmation() {
+  if (!savedAffirmations.includes(currentAffirmation)) {
+    savedAffirmations.push(currentAffirmation);
+    localStorage.setItem('ylg_affirmations', JSON.stringify(savedAffirmations));
+    updateSavedSection();
+  }
+}
+
+function updateSavedSection() {
+  const sec = document.getElementById('savedSection');
+  const list = document.getElementById('savedList');
+  if (!savedAffirmations.length) { sec.style.display = 'none'; return; }
+  sec.style.display = 'block';
+  list.innerHTML = savedAffirmations.map(a => `<div class="mantra-item">${a}</div>`).join('');
+}
+
+// ── REFRAME ──
+async function reframeThought() {
+  const thought = document.getElementById('thoughtInput').value.trim();
+  if (!thought) return;
+
+  const result = document.getElementById('reframeResult');
+  const text = document.getElementById('reframeText');
+  result.classList.add('show');
+  text.innerHTML = '<div class="loading-dots"><span></span><span></span><span></span></div>';
+
+  // Check local reframes first
+  const lower = thought.toLowerCase();
+  let localResponse = null;
+  for (const r of reframes) {
+    if (r.triggers.some(t => lower.includes(t))) { localResponse = r.response; break; }
+  }
+
+  try {
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        system: `You are a warm, compassionate mental wellness guide helping someone who is struggling with appearance-based insecurity. When they share a self-critical thought about their looks, gently reframe it with:
+1. Acknowledgment that the feeling is real
+2. A grounding reality check (spotlight effect, normal human variation, what people actually notice)
+3. A kind, empowering truth to hold onto
+
+Keep responses 2-3 sentences. Warm, grounded, never dismissive. Never toxic positivity. No bullet points. No "Actually..." or lecturing.`,
+        messages: [{ role: "user", content: `My self-critical thought: "${thought}"` }]
+      })
+    });
+    const data = await response.json();
+    const reply = data.content?.map(b => b.text || '').join('') || localResponse || defaultReframe;
+    text.textContent = reply;
+  } catch {
+    text.textContent = localResponse || defaultReframe;
+  }
+}
+
+// ── BREATHING ──
+let breathRunning = false;
+
+function startBreath() {
+  if (breathRunning) { stopBreath(); return; }
+  breathRunning = true;
+  runBreathCycle();
+}
+
+function stopBreath() {
+  breathRunning = false;
+  clearTimeout(breathTimeout);
+  const ring = document.getElementById('breathRing');
+  ring.className = 'breath-ring';
+  ring.textContent = 'Tap to\nbegin';
+  document.getElementById('breathInstructions').textContent = 'This simple technique signals your nervous system to relax.';
+}
+
+function runBreathCycle() {
+  if (!breathRunning) return;
+  const ring = document.getElementById('breathRing');
+  const instr = document.getElementById('breathInstructions');
+
+  ring.className = 'breath-ring inhale';
+  ring.textContent = 'Inhale…';
+  instr.textContent = '4 seconds — breathe in slowly through your nose.';
+
+  breathTimeout = setTimeout(() => {
+    if (!breathRunning) return;
+    ring.className = 'breath-ring hold';
+    ring.textContent = 'Hold…';
+    instr.textContent = '4 seconds — hold gently.';
+
+    breathTimeout = setTimeout(() => {
+      if (!breathRunning) return;
+      ring.className = 'breath-ring exhale';
+      ring.textContent = 'Exhale…';
+      instr.textContent = '4 seconds — release slowly through your mouth.';
+
+      breathTimeout = setTimeout(() => {
+        if (!breathRunning) return;
+        ring.className = 'breath-ring hold';
+        ring.textContent = 'Hold…';
+        instr.textContent = '4 seconds — rest before the next breath.';
+
+        breathTimeout = setTimeout(() => {
+          runBreathCycle();
+        }, 4000);
+      }, 4000);
+    }, 4000);
+  }, 4000);
+}
+
+// ── TOOLKIT ──
+function openTool(id) {
+  document.getElementById('toolkit-home').style.display = 'none';
+  document.querySelectorAll('.tool-detail').forEach(t => t.classList.remove('show'));
+  document.getElementById('tool-' + id).classList.add('show');
+}
+
+function closeTool(animate = true) {
+  document.querySelectorAll('.tool-detail').forEach(t => t.classList.remove('show'));
+  document.getElementById('toolkit-home').style.display = 'block';
+  stopBreath();
+}
+
+// ── REALITY CHECK ──
+function selectScale(btn, q, val) {
+  btn.closest('.scale-btns').querySelectorAll('.scale-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  realityAnswers[q] = val;
+}
+
+function showRealityInsight() {
+  const ins = document.getElementById('realityInsight');
+  const txt = document.getElementById('realityInsightText');
+  const avg = Object.values(realityAnswers).length
+    ? Object.values(realityAnswers).reduce((a, b) => a + b, 0) / Object.values(realityAnswers).length
+    : 1;
+
+  let message = '';
+  if (avg <= 1.3) {
+    message = "Your answers reveal something important: you barely notice others' flaws, you don't dwell on your friends' off days, and you'd feel warmth — not judgment — for someone struggling. You are applying a double standard to yourself that you'd never apply to anyone else. The harshest judge in the room is you.";
+  } else if (avg <= 2) {
+    message = "Like most people, you notice things but don't fixate. You move on. The people around you are doing the same with you — noticing briefly, then returning to their own lives. You're not as scrutinized as it feels.";
+  } else {
+    message = "Even if you're a more observant person, remember: observation is different from judgment. And the anxiety you feel about being watched is itself its own signal — our brains amplify perceived threats. The threat of judgment is rarely as real as the fear of it.";
+  }
+
+  txt.textContent = message;
+  ins.classList.add('show');
+}
+
+// ── JOURNAL ──
+function setPrompt(btn) {
+  document.getElementById('journalArea').value = btn.textContent + '\n\n';
+  document.getElementById('journalArea').focus();
+  updateCharCount();
+}
+
+function updateCharCount() {
+  const text = document.getElementById('journalArea').value.trim();
+  const words = text ? text.split(/\s+/).length : 0;
+  document.getElementById('charCount').textContent = words;
+}
+
+function saveJournal() {
+  const text = document.getElementById('journalArea').value.trim();
+  if (!text) return;
+  const entry = { text, date: new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) };
+  journalEntries.unshift(entry);
+  if (journalEntries.length > 20) journalEntries = journalEntries.slice(0, 20);
+  localStorage.setItem('ylg_journal', JSON.stringify(journalEntries));
+
+  const toast = document.getElementById('saveToast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+  updateSavedEntries();
+}
+
+function updateSavedEntries() {
+  const sec = document.getElementById('savedEntries');
+  const list = document.getElementById('entriesList');
+  if (!journalEntries.length) { sec.style.display = 'none'; return; }
+  sec.style.display = 'block';
+  list.innerHTML = journalEntries.map(e => `
+    <div style="background:var(--warm); border-radius:14px; padding:16px 20px;">
+      <div style="font-size:0.75rem; color:var(--muted); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.08em;">${e.date}</div>
+      <p style="font-family:'Playfair Display',serif; font-style:italic; color:var(--deep); font-size:0.95rem; line-height:1.6;">${e.text.length > 200 ? e.text.slice(0, 200) + '…' : e.text}</p>
+    </div>
+  `).join('');
+}
+
+// ── INIT ──
+loadAffirmation();
+updateSavedSection();
+initStreak();
+initReminders();
+updateGreeting();
+
+// ── GREETING ──
+function updateGreeting() {
+  const h = new Date().getHours();
+  const greet = h < 12 ? 'Good morning, you.' : h < 17 ? 'Good afternoon, you.' : 'Good evening, you.';
+  const el = document.getElementById('mirrorGreeting');
+  if (el) el.textContent = greet;
+}
+
+// ── STREAK ──
+const STREAK_KEY = 'ylg_streak';
+const LAST_VISIT_KEY = 'ylg_lastvisit';
+
+const streakMessages = [
+  "You came back. That matters.",
+  "Showing up for yourself is an act of love.",
+  "You're building something beautiful — one day at a time.",
+  "Every visit is a vote for the kinder version of yourself.",
+  "You keep coming back. That's not nothing — that's everything.",
+  "Consistency is quiet courage. You have it.",
+  "You showed up again. The world is better with you in it.",
+];
+
+function initStreak() {
+  const today = new Date().toDateString();
+  const lastVisit = localStorage.getItem(LAST_VISIT_KEY);
+  let streak = parseInt(localStorage.getItem(STREAK_KEY) || '0');
+
+  if (lastVisit === today) {
+    // Same day — just show banner
+  } else if (lastVisit) {
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    if (lastVisit === yesterday.toDateString()) {
+      streak += 1; // Consecutive day
+    } else {
+      streak = 1; // Broke streak
+    }
+    localStorage.setItem(STREAK_KEY, streak);
+    localStorage.setItem(LAST_VISIT_KEY, today);
+  } else {
+    streak = 1;
+    localStorage.setItem(STREAK_KEY, streak);
+    localStorage.setItem(LAST_VISIT_KEY, today);
+  }
+
+  // Show banner
+  const banner = document.getElementById('streakBanner');
+  if (banner) {
+    banner.style.display = 'flex';
+    document.getElementById('streakNum').textContent = streak;
+    const msg = streakMessages[Math.min(streak - 1, streakMessages.length - 1)];
+    document.getElementById('streakMsg').textContent = msg;
+  }
+}
+
+function updateStreakPage() {
+  const streak = parseInt(localStorage.getItem(STREAK_KEY) || '0');
+  const bigNum = document.getElementById('bigStreakNum');
+  if (bigNum) bigNum.textContent = streak;
+
+  // Dots for last 7 days
+  const dotsEl = document.getElementById('streakDots');
+  if (dotsEl) {
+    const days = Math.min(streak, 7);
+    dotsEl.innerHTML = Array.from({length: 7}, (_, i) => {
+      const filled = i < days;
+      return `<div style="width:28px; height:28px; border-radius:50%; background:${filled ? 'var(--terracotta)' : 'var(--warm)'}; border: 1.5px solid ${filled ? 'var(--terracotta)' : 'var(--blush)'}; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:${filled ? 'white' : 'var(--muted)'};">${filled ? '✓' : ''}</div>`;
+    }).join('');
+  }
+
+  const enc = document.getElementById('streakEncouragement');
+  if (enc) {
+    if (streak === 0) enc.textContent = 'Open the app each day to build your streak.';
+    else if (streak < 3) enc.textContent = 'Great start! Come back tomorrow to keep it going.';
+    else if (streak < 7) enc.textContent = `${streak} days strong. You're building a real habit of kindness.`;
+    else enc.textContent = `${streak} days! You've made self-compassion part of your daily life. ✨`;
+  }
+}
+
+// ── NOTIFICATIONS ──
+const notifMessages = [
+  { title: "You Look Good 🌸", body: "You matter today — not because of how you look, but because of who you are." },
+  { title: "You Look Good 🌸", body: "Your worth isn't determined by how you look today. Come take a breath with us." },
+  { title: "You Look Good 🌸", body: "The inner critic is loud today. You don't have to believe everything it says." },
+  { title: "You Look Good 🌸", body: "You are not the harshest thing you've ever thought about yourself." },
+  { title: "You Look Good 🌸", body: "Someone out there is glad you exist exactly as you are." },
+  { title: "You Look Good 🌸", body: "Today's reminder: you are allowed to take up space." },
+  { title: "You Look Good 🌸", body: "Beauty norms are invented. Your worth is not. Come say hi." },
+];
+
+let notifInterval = null;
+
+function initReminders() {
+  const enabled = localStorage.getItem('ylg_notif_enabled') === 'true';
+  const time = localStorage.getItem('ylg_notif_time') || '09:00';
+
+  document.getElementById('reminderTime').value = time;
+  const toggle = document.getElementById('notifToggle');
+
+  if (enabled && Notification.permission === 'granted') {
+    toggle.classList.add('on');
+    document.getElementById('notifTimeRow').style.display = 'flex';
+    scheduleNotification(time);
+  }
+
+  updateNotifStatus();
+}
+
+function updateNotifStatus() {
+  const status = document.getElementById('notifStatus');
+  if (!status) return;
+  if (!('Notification' in window)) {
+    status.textContent = '⬤ Not supported';
+    status.className = 'notif-status denied';
+    return;
+  }
+  if (Notification.permission === 'granted') {
+    status.textContent = '⬤ Enabled';
+    status.className = 'notif-status granted';
+    document.getElementById('notifPermDenied').style.display = 'none';
+  } else if (Notification.permission === 'denied') {
+    status.textContent = '⬤ Blocked';
+    status.className = 'notif-status denied';
+    document.getElementById('notifPermDenied').style.display = 'block';
+    document.getElementById('notifTimeRow').style.display = 'none';
+  } else {
+    status.textContent = '⬤ Not yet set';
+    status.className = 'notif-status default';
+  }
+}
+
+async function toggleNotifications() {
+  const toggle = document.getElementById('notifToggle');
+  const isOn = toggle.classList.contains('on');
+
+  if (isOn) {
+    // Turn off
+    toggle.classList.remove('on');
+    document.getElementById('notifTimeRow').style.display = 'none';
+    localStorage.setItem('ylg_notif_enabled', 'false');
+    clearInterval(notifInterval);
+    showNotifConfirm('Reminders turned off. You can re-enable anytime.');
+    return;
+  }
+
+  // Request permission
+  if (!('Notification' in window)) {
+    showNotifConfirm('Your browser doesn\'t support notifications. Try pinning this page in Chrome or Edge.', true);
+    return;
+  }
+
+  const perm = await Notification.requestPermission();
+  updateNotifStatus();
+
+  if (perm === 'granted') {
+    toggle.classList.add('on');
+    document.getElementById('notifTimeRow').style.display = 'flex';
+    localStorage.setItem('ylg_notif_enabled', 'true');
+    const time = document.getElementById('reminderTime').value;
+    scheduleNotification(time);
+    showNotifConfirm(`✓ Reminders on! You'll hear from us at ${formatTime(time)} each day.`);
+
+    // Send a welcome notification immediately
+    setTimeout(() => {
+      new Notification("You Look Good 🌸", {
+        body: "Reminders are set. We'll be here for you every day.",
+        icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>"
+      });
+    }, 1000);
+  } else {
+    updateNotifStatus();
+  }
+}
+
+function saveReminderTime() {
+  const time = document.getElementById('reminderTime').value;
+  localStorage.setItem('ylg_notif_time', time);
+  scheduleNotification(time);
+  showNotifConfirm(`✓ Reminder updated to ${formatTime(time)}.`);
+}
+
+function scheduleNotification(time) {
+  clearInterval(notifInterval);
+  // Check every minute if it's time
+  notifInterval = setInterval(() => {
+    if (Notification.permission !== 'granted') return;
+    if (localStorage.getItem('ylg_notif_enabled') !== 'true') return;
+
+    const now = new Date();
+    const [h, m] = time.split(':').map(Number);
+    if (now.getHours() === h && now.getMinutes() === m) {
+      const todayKey = 'ylg_notif_sent_' + now.toDateString();
+      if (localStorage.getItem(todayKey)) return; // Already sent today
+      localStorage.setItem(todayKey, '1');
+
+      const msg = notifMessages[Math.floor(Math.random() * notifMessages.length)];
+      new Notification(msg.title, {
+        body: msg.body,
+        icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>"
+      });
+    }
+  }, 30000); // Check every 30 seconds
+}
+
+function showNotifConfirm(msg, isError = false) {
+  const el = document.getElementById('notifConfirm');
+  el.textContent = msg;
+  el.style.background = isError ? 'var(--terracotta)' : 'var(--sage)';
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 4000);
+}
+
+function formatTime(t) {
+  const [h, m] = t.split(':').map(Number);
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  const hour = h % 12 || 12;
+  return `${hour}:${m.toString().padStart(2, '0')} ${ampm}`;
+}
+</script>
+</body>
+</html>
